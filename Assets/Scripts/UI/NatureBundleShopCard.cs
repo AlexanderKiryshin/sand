@@ -13,18 +13,24 @@ public sealed class NatureBundleShopCard : MonoBehaviour
     {
         bundle=definition??CosmeticBundleCatalog.Nature;button=entry;title=heading;hint=caption;price=cost;savings=discount;
         button.onClick.AddListener(()=>FindObjectOfType<NatureBackgroundOffer>()?.ShowFromShop(bundle));
-        Refresh();
+        RefreshAvailability();
+    }
+    public bool RefreshAvailability()
+    {
+        bool available=bundle!=null && bundle.CanPurchase;
+        gameObject.SetActive(available);
+        if(available)Refresh();
+        return available;
     }
     private void OnEnable(){if(button!=null)Refresh();}
     private void Update(){if(Time.unscaledTime>=nextRefresh){nextRefresh=Time.unscaledTime+.5f;Refresh();}}
     private void Refresh()
     {
         if(button==null)return;
-        bool owned=bundle.IsOwned;
         title.text=CampaignText.Get(bundle.TitleKey);hint.text=CampaignText.Get(bundle.IsStyleBundle?"style_bundle_shop_hint":"nature_bundle_shop_hint");
         NatureBackgroundOffer.TryPrice(out string sdkPrice,bundle);
-        price.text=owned?CampaignText.Get("purchased"):sdkPrice;
-        savings.text=owned?"":NatureBackgroundOffer.GetSavingsText(bundle);
-        button.interactable=!owned;
+        price.text=sdkPrice;
+        savings.text=NatureBackgroundOffer.GetSavingsText(bundle);
+        button.interactable=bundle.CanPurchase;
     }
 }

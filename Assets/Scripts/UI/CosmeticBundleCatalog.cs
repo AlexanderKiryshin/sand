@@ -26,12 +26,17 @@ public sealed class CosmeticBundle
         Backgrounds = items.Where(item => item.Part == ThemeCatalog.Part.Background).Select(item => item.Theme).ToArray();
     }
     public bool IsOwned => Items.All(item => item.IsOwned);
-    public void GrantPurchased()
+    public bool CanPurchase => !IsOwned && !Backgrounds.Any(id => ThemeCatalog.IsUnlocked(id, ThemeCatalog.Part.Background));
+    public void GrantPurchased(int backgroundPage = 0)
     {
         var newlyOwned = Items.Where(item => !item.IsOwned).ToArray();
         Grant();
         foreach (var item in newlyOwned)
             Analytic.CosmeticAcquired(ThemeCatalog.NameKey(item.Theme, item.Part), item.Part.ToString().ToLowerInvariant(), item.Theme, "bundle_purchase", Tag);
+        foreach (var item in Items.Where(item => item.Part != ThemeCatalog.Part.Background))
+            ThemeCatalog.Select(item.Theme, item.Part);
+        if (Backgrounds.Length > 0)
+            ThemeCatalog.Select(Backgrounds[Mathf.Clamp(backgroundPage, 0, Backgrounds.Length - 1)], ThemeCatalog.Part.Background);
     }
     public void Grant()
     {
@@ -49,7 +54,7 @@ public static class CosmeticBundleCatalog
             new CosmeticBundleItem(material, ThemeCatalog.Part.Casings) });
     public static CosmeticBundle PickUnowned()
     {
-        var available = All.Where(bundle => !bundle.IsOwned).ToArray();
+        var available = All.Where(bundle => bundle.CanPurchase).ToArray();
         return available.Length == 0 ? null : available[Random.Range(0, available.Length)];
     }
     public static readonly CosmeticBundle[] All = {

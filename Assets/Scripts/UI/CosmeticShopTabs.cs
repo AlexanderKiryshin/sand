@@ -7,6 +7,9 @@ public sealed class CosmeticShopTabs : MonoBehaviour
     public int SelectedTab {get;private set;}
     public bool CanClose => menu==null || !menu.IsPending;
     private RectTransform card,resources,bundles;
+    private RectTransform bundleContent;
+    private NatureBundleShopCard[] bundleCards;
+    private float tabWidth,nextBundleRefresh;
     private ThemeCustomizationMenu menu;
     private readonly Image[] faces=new Image[5];
     private readonly TextMeshProUGUI[] labels=new TextMeshProUGUI[5];
@@ -16,6 +19,9 @@ public sealed class CosmeticShopTabs : MonoBehaviour
     public void Initialize(RectTransform root,RectTransform resourceView,RectTransform bundleView,float width)
     {
         card=root;resources=resourceView;bundles=bundleView;
+        tabWidth=width;
+        bundleContent=bundles.GetComponent<ScrollRect>().content;
+        bundleCards=bundleContent.GetComponentsInChildren<NatureBundleShopCard>(true);
         float step=(width-64)/5;
         for(int i=0;i<5;i++)
         {
@@ -43,12 +49,46 @@ public sealed class CosmeticShopTabs : MonoBehaviour
     public void Select(int tab)
     {
         if(!CanClose)return;
-        SelectedTab=Mathf.Clamp(tab,0,4);resources.gameObject.SetActive(SelectedTab==0);bundles.gameObject.SetActive(SelectedTab==1);
+        bool hasBundles=RefreshBundles();
+        SelectedTab=tab==1 && !hasBundles?0:Mathf.Clamp(tab,0,4);resources.gameObject.SetActive(SelectedTab==0);bundles.gameObject.SetActive(SelectedTab==1);
         if(Attach()){if(SelectedTab>=2)menu.ShowEmbedded((ThemeCatalog.Part)(SelectedTab-2));else menu.HideEmbedded();}
         RefreshLabels();
     }
     private void OnEnable(){if(card!=null)Select(SelectedTab);}
-    private void Update(){if(Attach() && SelectedTab<2)menu.HideEmbedded();RefreshLabels();RefreshGoldCounters();}
+    private void Update()
+    {
+        if(card==null)return;
+        if(Time.unscaledTime>=nextBundleRefresh)
+        {
+            nextBundleRefresh=Time.unscaledTime+.5f;
+            if(!RefreshBundles() && SelectedTab==1)Select(0);
+        }
+        if(Attach() && SelectedTab<2)menu.HideEmbedded();RefreshLabels();RefreshGoldCounters();
+    }
+    private bool RefreshBundles()
+    {
+        bool hasBundles=false;float cursor=-8;
+        foreach(var entry in bundleCards)
+        {
+            if(!entry.RefreshAvailability())continue;
+            hasBundles=true;
+            var rect=(RectTransform)entry.transform;
+            rect.anchoredPosition=new Vector2(rect.anchoredPosition.x,cursor-rect.sizeDelta.y*.5f);
+            cursor-=rect.sizeDelta.y+18;
+        }
+        bundleContent.sizeDelta=new Vector2(bundleContent.sizeDelta.x,-cursor);
+        faces[1].gameObject.SetActive(hasBundles);
+        int count=hasBundles?5:4,index=0;float step=(tabWidth-64)/count;
+        for(int i=0;i<faces.Length;i++)
+        {
+            if(i==1 && !hasBundles)continue;
+            var rect=(RectTransform)faces[i].transform;
+            rect.sizeDelta=new Vector2(step-8,64);
+            rect.anchoredPosition=new Vector2((index++-(count-1)*.5f)*step,card.rect.height*.5f-160);
+            labels[i].rectTransform.sizeDelta=new Vector2(step-14,60);
+        }
+        return hasBundles;
+    }
     public void RefreshGoldCounters()
     {
         int gold=CoinManager.instance!=null?CoinManager.instance.Coins:0;

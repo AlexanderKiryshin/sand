@@ -85,8 +85,8 @@ public static class CosmeticChecks {
   ThemeCatalog.Select(12,ThemeCatalog.Part.Background);Require(Count("cosmetic_selected")==1,"Restored selection not tracked");
   Reset();CosmeticBundleCatalog.Nature.Grant();Require(WebGameAnalytics.Events.Count==0,"Bundle restore emitted new acquisition");
   Reset();ThemeCatalog.Unlock(24,ThemeCatalog.Part.Background);CosmeticBundleCatalog.Nature.GrantPurchased();CosmeticBundleCatalog.Nature.GrantPurchased();
-  Require(Count("cosmetic_acquired")==2 && Count("cosmetic_selected")==0,"Bundle must track only newly owned art and not equip it");
-  Require(WebGameAnalytics.Events.All(item=>(string)item.Value["product_id"]==CosmeticBundleCatalog.Nature.Tag && (string)item.Value["acquisition"]=="bundle_purchase"),"Bundle payload incorrect");
+  Require(Count("cosmetic_acquired")==2 && Count("cosmetic_selected")==1 && ThemeCatalog.SelectedBackground==CosmeticBundleCatalog.Nature.Backgrounds[0],"Bundle must track newly owned art and equip one background once");
+  Require(WebGameAnalytics.Events.Where(item=>item.Key=="cosmetic_acquired").All(item=>(string)item.Value["product_id"]==CosmeticBundleCatalog.Nature.Tag && (string)item.Value["acquisition"]=="bundle_purchase"),"Bundle payload incorrect");
   Reset();WebGameAnalytics.Throw=true;Require(ThemeCatalog.Acquire(4,ThemeCatalog.Part.Background,"coins") && ThemeCatalog.IsUnlocked(4,ThemeCatalog.Part.Background),"Analytics error interrupted ownership");WebGameAnalytics.Throw=false;
   Reset();Require(!NatureBackgroundBundle.ShouldOffer(49,false) && NatureBackgroundBundle.ShouldOffer(50,false) && NatureBackgroundBundle.ShouldOffer(70,false) && NatureBackgroundBundle.ShouldOffer(90,false),"Offer cadence changed");
   Require(!NatureBackgroundBundle.ShouldOffer(69,false) && !NatureBackgroundBundle.ShouldOffer(50,true),"Off-cadence/seasonal offer allowed");
@@ -95,17 +95,50 @@ public static class CosmeticChecks {
   for(int i=0;i<100;i++)Require(CosmeticBundleCatalog.PickUnowned()!=CosmeticBundleCatalog.Nature,"Owned nature bundle selected");
   foreach(var remaining in CosmeticBundleCatalog.All){
    Reset();foreach(var bundle in CosmeticBundleCatalog.All)if(bundle!=remaining)bundle.Grant();
-   for(int i=0;i<20;i++)Require(CosmeticBundleCatalog.PickUnowned()==(remaining.IsOwned?null:remaining),"Did not respect shared ownership when selecting sole unowned bundle");
+   for(int i=0;i<20;i++)Require(CosmeticBundleCatalog.PickUnowned()==(remaining.CanPurchase?remaining:null),"Did not respect shared ownership when selecting sole available bundle");
    remaining.Grant();Require(CosmeticBundleCatalog.PickUnowned()==null && !NatureBackgroundBundle.ShouldOffer(50,false),"All-owned state still offered bundle");
   }
+  foreach(var bundle in CosmeticBundleCatalog.All) {
+   Reset();Require(bundle.CanPurchase,"Fresh bundle is unavailable: "+bundle.Tag);
+   foreach(int background in bundle.Backgrounds) {
+    Reset();ThemeCatalog.Unlock(background,ThemeCatalog.Part.Background);
+    Require(!bundle.IsOwned && !bundle.CanPurchase,"One owned background must block an incomplete bundle: "+bundle.Tag);
+    foreach(var related in CosmeticBundleCatalog.All.Where(candidate=>candidate.Backgrounds.Contains(background)))
+     Require(!related.CanPurchase,"Shared owned background did not block bundle: "+related.Tag);
+    for(int i=0;i<30;i++) {
+     var offered=CosmeticBundleCatalog.PickUnowned();
+     Require(offered==null || offered.CanPurchase && !offered.Backgrounds.Contains(background),"Promotion selected a bundle with an owned background");
+    }
+   }
+   Reset();foreach(var item in bundle.Items.Where(item=>item.Part!=ThemeCatalog.Part.Background))ThemeCatalog.Unlock(item.Theme,item.Part);
+   Require(bundle.CanPurchase,"Owned materials blocked a bundle with unowned backgrounds: "+bundle.Tag);
+  }
+  Reset();foreach(var bundle in CosmeticBundleCatalog.All)ThemeCatalog.Unlock(bundle.Backgrounds[0],ThemeCatalog.Part.Background);
+  Require(CosmeticBundleCatalog.All.Any(bundle=>!bundle.IsOwned) && CosmeticBundleCatalog.PickUnowned()==null && !NatureBackgroundBundle.ShouldOffer(50,false),"Partially owned bundles still offered when all backgrounds overlap");
   foreach(var style in CosmeticBundleCatalog.All.Where(bundle=>bundle.IsStyleBundle)) {
    Reset();style.GrantPurchased();style.GrantPurchased();
-   Require(Count("cosmetic_acquired")==3 && Count("cosmetic_selected")==0,"Style set must track exactly its three newly acquired parts");
-   Require(WebGameAnalytics.Events.All(item=>(string)item.Value["product_id"]==style.Tag),"Style purchase used wrong product tag");
+   Require(Count("cosmetic_acquired")==3 && Count("cosmetic_selected")==3,"Style set must acquire and equip its three parts once");
+   Require(style.Items.All(item=>ThemeCatalog.SelectedFor(item.Part)==item.Theme),"Purchased style was not applied in full");
+   Require(WebGameAnalytics.Events.Where(item=>item.Key=="cosmetic_acquired").All(item=>(string)item.Value["product_id"]==style.Tag),"Style purchase used wrong product tag");
    Require(WebGameAnalytics.Events.Select(item=>(string)item.Value["cosmetic_category"]).Distinct().Count()==3,"Style acquisition categories missing");
    Reset();ThemeCatalog.Unlock(style.Backgrounds[0],ThemeCatalog.Part.Background);Require(!style.IsOwned,"Background alone owns a complete style set");
    style.GrantPurchased();Require(style.IsOwned && Count("cosmetic_acquired")==2,"Style upgrade did not grant/track only missing material parts");
    Reset();style.Grant();Require(WebGameAnalytics.Events.Count==0 && style.IsOwned,"Style restoration emitted acquisition");
+  }
+  foreach(var bundle in CosmeticBundleCatalog.All.Where(bundle=>!bundle.IsStyleBundle)) {
+   for(int page=0;page<bundle.Backgrounds.Length;page++) {
+    Reset();ThemeCatalog.Unlock(4,ThemeCatalog.Part.Conveyor);ThemeCatalog.Unlock(4,ThemeCatalog.Part.Casings);
+    ThemeCatalog.Select(4,ThemeCatalog.Part.Conveyor);ThemeCatalog.Select(4,ThemeCatalog.Part.Casings);WebGameAnalytics.Events.Clear();
+    bundle.GrantPurchased(page);bundle.GrantPurchased(page);
+    Require(bundle.IsOwned && ThemeCatalog.SelectedBackground==bundle.Backgrounds[page],"Purchase did not apply the previewed background: "+bundle.Tag);
+    Require(ThemeCatalog.Selected==4 && ThemeCatalog.SelectedCasings==4,"Background collection changed materials");
+    Require(Count("cosmetic_acquired")==3 && Count("cosmetic_selected")==1,"Repeated background purchase duplicated acquisition or selection");
+   }
+  }
+  foreach(var bundle in CosmeticBundleCatalog.All) {
+   Reset();ThemeCatalog.Acquire(4,ThemeCatalog.Part.Background,"coins");WebGameAnalytics.Events.Clear();
+   bundle.Grant();bundle.Grant();
+   Require(bundle.IsOwned && ThemeCatalog.SelectedBackground==4 && ThemeCatalog.Selected==0 && ThemeCatalog.SelectedCasings==0 && WebGameAnalytics.Events.Count==0,"Restoration changed active cosmetics or emitted purchase/equip events");
   }
   foreach(var part in new[]{ThemeCatalog.Part.Conveyor,ThemeCatalog.Part.Casings}) {
    var prices=Enumerable.Range(0,ThemeCatalog.CountFor(part)).Where(id=>ThemeCatalog.AccessFor(id,part)==ThemeCatalog.Access.Coins).Select(id=>ThemeCatalog.CoinPrice(id,part)).ToArray();

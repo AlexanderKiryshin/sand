@@ -1,0 +1,57 @@
+﻿GAME INFORMATION - GAMEDISTRIBUTION
+
+Title: Sand Pictures Color Sorting
+Russian title used previously: Песочные картины: сортировка цветов
+Game ID: 0297ed464d854e1e947dfb38a706c8d4
+
+TECHNICAL DATA
+Engine: Unity 2022.3.62f3, WebGL (HTML5)
+HTTPS Ready: Yes; game assets use relative paths and platform SDK uses HTTPS.
+Supported platforms: Desktop and mobile web browsers (Android / iOS).
+Mobile orientation: Portrait. Rotating a mobile device to landscape pauses gameplay, input and sound. Returning to portrait resumes automatically unless another pause is active. Desktop: centered portrait game canvas.
+Interface languages: English (en), Russian (ru), Turkish (tr), German (de).
+Progress: Local browser storage; no cloud synchronization in this version.
+Leaderboards: No.
+In-app purchases: No. Cosmetics are available for earned gold or optional rewarded videos; paid bundles and real-money offers are disabled.
+Multiplayer / chat / login / sharing: No.
+
+DESCRIPTION (EN)
+Watch colorful pictures turn into flowing sand! Send buckets onto the conveyor, match the sand by color, and clear each picture down to the last grain. Plan your moves carefully: space on the belt is limited, and the bucket you need may still be blocked. Discover new pictures and tackle hidden colors, frozen buckets, and linked pairs. Enjoy the satisfying flow of colorful sand!
+
+HOW TO PLAY (EN)
+Click or tap an available bucket to send it onto the conveyor. It automatically collects sand of the same color. Once full, the bucket leaves the belt and frees up a slot.
+
+Choose colors that are exposed at the bottom of the picture and plan your next moves. Clear paths to the buckets you need and keep an eye on the available conveyor slots. Collect all the sand to complete the level!
+
+Controls: click with your mouse on a computer or tap the screen on a phone.
+
+GENRE / TAGS
+Genre: Puzzle, Casual.
+Tags: color sorting, logic, sand, relaxing, single player, one touch, 2D, pixel art.
+Blood: No.
+Suitable for children: Family-friendly content; suitable for children. General audience game, not specifically directed at children. No formal age rating is claimed.
+
+AD PLACEMENTS
+Preroll: requested once after the portal Play launches the game and its SDK is ready. No extra in-game Play button.
+Interstitials: Restart and Continue / Next after completing a level; minimum 120 seconds between shown interstitials. No timer interrupts active play.
+Rewarded: x2 coins on the level completion screen; +100 coins in the resources shop; booster refill from the paused booster dialog (Magnet / Fill / Shuffle); the displayed cosmetic unlock in the paused customization shop. One complete video grants the displayed reward.
+Banners: None.
+Resume: after midroll/rewarded ads, gameplay resumes on the player's Continue tap. The startup preroll precedes active gameplay and then starts the game automatically.
+
+MEDIA FILES (JPEG)
+icon-512x512.jpg
+cover-200x120.jpg
+cover-512x384.jpg
+cover-1280x720.jpg
+cover-1280x550.jpg
+
+BUILD
+Version: 0.1.37
+Release preparation: 2026-12-09 / 2026-12-10 (Europe/Moscow)
+Branch: gamedistribution
+
+QA / HANDOFF NOTES
+Use the exact English title above for the GameDistribution draft (checklist A24).
+GameDistribution iframe SDK activation and actual ad delivery must be checked after upload.
+Real Android / iOS devices and full cross-browser qualification remain to be tested.
+See the separate QA report for completed checks, limitations and checklist items still open.

@@ -1,0 +1,10 @@
+﻿GameDistribution port: source and provenance
+Base branch: gamedistribution
+Base commit: 1a99cd3
+Fetched source: origin/youtube, head aea41748bdfb753518f53224eaadfeaff99c9f84
+No-IAP source commit: d8d463cf3f9524568f3bbd6bf8e8b66f34c01944 (youtube port)
+Imported: resources-only shop, hidden real-money products and bundles, no purchase restore, former IAP cosmetics priced in earned gold, same separate conveyor/casing ownership.
+Adaptation: YoutubePlatform.PurchasesAllowed replaced with SandPlatform.PurchasesAllowed for the GD branch. Existing main-branch bundle ownership fixes preserved.
+No YouTube SDK, cloud save adapter or YouTube-specific pause/audio bridge added to the GD player.
+User correction: the Play button belongs to the portal; no second in-game Play screen.
+Allowed program-code edits: C# only. WebGL template and JavaScript files unchanged.

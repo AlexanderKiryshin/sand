@@ -1,0 +1,4 @@
+FAIL System.Exception: Startup ad Close is covered: game pause overlay/raycaster must be inactive during SDK ads.
+  at GameDistributionAdOverlayChecks.<Run>g__Require|5_2 (System.Boolean value, System.String message) [0x00009] in E:\myProjects\sand\Assets\Editor\GameDistributionAdOverlayChecks.cs:41 
+  at GameDistributionAdOverlayChecks.Run () [0x0020b] in E:\myProjects\sand\Assets\Editor\GameDistributionAdOverlayChecks.cs:56 
+  at GameDistributionAdOverlayChecks.Poll () [0x0003e] in E:\myProjects\sand\Assets\Editor\GameDistributionAdOverlayChecks.cs:24 

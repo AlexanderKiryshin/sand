@@ -42,6 +42,7 @@ namespace YG
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Initialize()
         {
+            if (SandPlatform.IsGameDistribution) return;
 #if UNITY_EDITOR
             // Reset static for ESC
             _SDKEnabled = false;

@@ -155,6 +155,7 @@ public class MobilePortraitLayout : MonoBehaviour
 
     private static void LockPortraitOrientation()
     {
+        if (SandPlatform.IsGameDistribution) return;
         Screen.autorotateToLandscapeLeft = false;
         Screen.autorotateToLandscapeRight = false;
         Screen.autorotateToPortrait = true;

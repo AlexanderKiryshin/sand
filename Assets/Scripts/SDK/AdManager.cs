@@ -31,6 +31,7 @@ public class AdManager : MonoBehaviour
 
     public bool CanStartRewarded(bool requireAdView = false)
     {
+        if (SandPlatform.IsGameDistribution && GameDistributionSession.AdPending) return false;
         if (rewardedAttempt != null && !rewardedAttempt.IsSettled) return false;
         if (rewardedMinInterval > 0f && Time.unscaledTime - lastRewardedTime < rewardedMinInterval)
         {
@@ -56,6 +57,11 @@ public class AdManager : MonoBehaviour
 
     public void StartRewarded(string progressMarker, string placementName, Action onSuccess, Action onNotReady, bool requireAdView = false)
     {
+        if (SandPlatform.IsGameDistribution)
+        {
+            GameDistributionSession.ShowRewarded(placementName, onSuccess, onNotReady);
+            return;
+        }
         if (!CanStartRewarded(requireAdView)) { onNotReady?.Invoke(); return; }
         progress = progressMarker;
         placement = placementName;
@@ -93,6 +99,11 @@ public class AdManager : MonoBehaviour
 
     public void ShowInterstitial(Action onClosed = null)
     {
+        if (SandPlatform.IsGameDistribution)
+        {
+            GameDistributionSession.ShowInterstitial(onClosed);
+            return;
+        }
         onInterstitialClosed = onClosed;
 
         if (!GameSdkReadiness.IsReady || GameProgressStore.GetBool("no_ads"))

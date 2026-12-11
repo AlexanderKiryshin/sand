@@ -1,0 +1,222 @@
+﻿GameDistribution - checklist v2.0.2 (219 item IDs), release batch 20261209, checked 2026-12-10 Europe/Moscow
+NOT_RUN does not mean PASS. SOURCE means code inspection, not device or platform certification. OTHER_PLATFORM/ABSENT means not applicable to this port.
+
+A1 | NOT_RUN | Needs end-to-end/manual QA on final build.
+A2 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+A3 | NOT_RUN | Needs end-to-end/manual QA on final build.
+A4 | NOT_RUN | Needs end-to-end/manual QA on final build.
+A5 | NOT_RUN | Needs end-to-end/manual QA on final build.
+A6 | ARTIFACT_PASS | See artifact-checks.txt for measured sizes and file validation.
+A7 | ARTIFACT_PASS | See artifact-checks.txt for measured sizes and file validation.
+A8 | ARTIFACT_PASS | See artifact-checks.txt for measured sizes and file validation.
+A9 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+A10 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+A11 | ARTIFACT_PASS | See artifact-checks.txt for measured sizes and file validation.
+A12 | BROWSER_OBSERVED | Stock Mirra bootstrap loads GD before gameplay start; no custom JS changes.
+A13 | NOT_RUN | Needs end-to-end/manual QA on final build.
+A14 | NOT_RUN | Needs end-to-end/manual QA on final build.
+A15 | NOT_RUN | Needs end-to-end/manual QA on final build.
+A16 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+A17 | NOT_RUN | Needs end-to-end/manual QA on final build.
+A18 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+A19 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+A20 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+A21 | NOT_APPLICABLE | Other platform or absent optional feature.
+A22 | NOT_APPLICABLE | Other platform or absent optional feature.
+A23 | NOT_APPLICABLE | Other platform or absent optional feature.
+A24 | DRAFT_CHECK | HTML title is Sand Pictures Color Sorting. Manager must use the exact same draft title.
+B1 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+B2 | NOT_APPLICABLE | Other platform or absent optional feature.
+B3 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+B4 | PLATFORM_QA | Local SDK requests/resume inspected; actual rewarded completion, cancellation, long-open ad and iframe activation still need GD preview.
+B5 | PLATFORM_QA | Local SDK requests/resume inspected; actual rewarded completion, cancellation, long-open ad and iframe activation still need GD preview.
+B6 | PLATFORM_QA | Local SDK requests/resume inspected; actual rewarded completion, cancellation, long-open ad and iframe activation still need GD preview.
+B7 | NOT_RUN | Needs end-to-end/manual QA on final build.
+B8 | PLATFORM_QA | Local SDK requests/resume inspected; actual rewarded completion, cancellation, long-open ad and iframe activation still need GD preview.
+B9 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+B10 | NOT_APPLICABLE | Other platform or absent optional feature.
+B11 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+B12 | NOT_RUN | Needs end-to-end/manual QA on final build.
+B13 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+B14 | PLATFORM_QA | Local SDK requests/resume inspected; actual rewarded completion, cancellation, long-open ad and iframe activation still need GD preview.
+B15 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+B16 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+B17 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+B18 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+B27 | PLATFORM_QA | Local SDK requests/resume inspected; actual rewarded completion, cancellation, long-open ad and iframe activation still need GD preview.
+B19 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+B20 | PLATFORM_QA | Local SDK requests/resume inspected; actual rewarded completion, cancellation, long-open ad and iframe activation still need GD preview.
+B21 | NOT_APPLICABLE | Other platform or absent optional feature.
+B22 | NOT_APPLICABLE | Other platform or absent optional feature.
+B28 | NOT_APPLICABLE | Other platform or absent optional feature.
+B29 | NOT_APPLICABLE | Other platform or absent optional feature.
+B23 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+B24 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+B25 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+B26 | NOT_APPLICABLE | Other platform or absent optional feature.
+C1 | NOT_RUN | Needs end-to-end/manual QA on final build.
+C2 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+C3 | NOT_APPLICABLE | Other platform or absent optional feature.
+C4 | NOT_APPLICABLE | Other platform or absent optional feature.
+C5 | NOT_APPLICABLE | Other platform or absent optional feature.
+C6 | NOT_APPLICABLE | Other platform or absent optional feature.
+C7 | NOT_APPLICABLE | Other platform or absent optional feature.
+C8 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+C9 | NOT_APPLICABLE | Other platform or absent optional feature.
+C10 | NOT_APPLICABLE | Other platform or absent optional feature.
+C11 | NOT_APPLICABLE | Other platform or absent optional feature.
+C12 | NOT_APPLICABLE | Other platform or absent optional feature.
+C13 | NOT_APPLICABLE | Other platform or absent optional feature.
+C14 | NOT_APPLICABLE | Other platform or absent optional feature.
+C15 | NOT_APPLICABLE | Other platform or absent optional feature.
+D1 | NOT_RUN | Needs end-to-end/manual QA on final build.
+D2 | NOT_RUN | Needs end-to-end/manual QA on final build.
+D3 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+D4 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+D5 | NOT_APPLICABLE | Other platform or absent optional feature.
+D6 | NOT_APPLICABLE | Other platform or absent optional feature.
+D7 | NOT_APPLICABLE | Other platform or absent optional feature.
+D8 | NOT_APPLICABLE | Other platform or absent optional feature.
+D9 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+D10 | NOT_APPLICABLE | Other platform or absent optional feature.
+D11 | NOT_APPLICABLE | Other platform or absent optional feature.
+D12 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+D13 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+D14 | UNIT_PASS | Actual local store C# tested with persistence denial and write timing; see local-store-checks.txt.
+D15 | NOT_RUN | Needs end-to-end/manual QA on final build.
+D16 | NOT_RUN | Needs end-to-end/manual QA on final build.
+D17 | NOT_RUN | Needs end-to-end/manual QA on final build.
+D18 | UNIT_PASS | Actual local store C# tested with persistence denial and write timing; see local-store-checks.txt.
+D19 | NOT_APPLICABLE | Other platform or absent optional feature.
+D20 | NOT_APPLICABLE | Other platform or absent optional feature.
+D21 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+E1 | NOT_RUN | Needs end-to-end/manual QA on final build.
+E2 | NOT_RUN | Needs end-to-end/manual QA on final build.
+E3 | NOT_RUN | Needs end-to-end/manual QA on final build.
+E4 | NOT_APPLICABLE | Other platform or absent optional feature.
+E5 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+E6 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+E7 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+E8 | NOT_APPLICABLE | Other platform or absent optional feature.
+E9 | NOT_APPLICABLE | Other platform or absent optional feature.
+F1 | NOT_RUN | Needs end-to-end/manual QA on final build.
+F2 | NOT_RUN | Needs end-to-end/manual QA on final build.
+F3 | NOT_RUN | Needs end-to-end/manual QA on final build.
+F4 | NOT_RUN | Needs end-to-end/manual QA on final build.
+F5 | NOT_RUN | Needs end-to-end/manual QA on final build.
+F6 | NOT_RUN | Needs end-to-end/manual QA on final build.
+F7 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+F8 | NOT_APPLICABLE | Other platform or absent optional feature.
+F9 | NOT_APPLICABLE | Other platform or absent optional feature.
+F10 | NOT_RUN | Needs end-to-end/manual QA on final build.
+F11 | NOT_RUN | Needs end-to-end/manual QA on final build.
+F12 | NOT_APPLICABLE | Other platform or absent optional feature.
+F13 | NOT_RUN | Needs end-to-end/manual QA on final build.
+F14 | NOT_APPLICABLE | Other platform or absent optional feature.
+F15 | NOT_APPLICABLE | Other platform or absent optional feature.
+F16 | NOT_APPLICABLE | Other platform or absent optional feature.
+F17 | NOT_RUN | Needs end-to-end/manual QA on final build.
+F18 | NOT_RUN | Needs end-to-end/manual QA on final build.
+F19 | NOT_APPLICABLE | Other platform or absent optional feature.
+F20 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+F21 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+F22 | NOT_APPLICABLE | Other platform or absent optional feature.
+G1 | NOT_RUN | Needs end-to-end/manual QA on final build.
+G2 | NOT_RUN | Needs end-to-end/manual QA on final build.
+G3 | NOT_RUN | Needs end-to-end/manual QA on final build.
+G4 | NOT_RUN | Needs end-to-end/manual QA on final build.
+G5 | NOT_RUN | Needs end-to-end/manual QA on final build.
+G6 | NOT_RUN | Needs end-to-end/manual QA on final build.
+G7 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+G8 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+G9 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+G10 | NOT_RUN | Needs end-to-end/manual QA on final build.
+G11 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+G12 | NOT_RUN | Needs end-to-end/manual QA on final build.
+G13 | NOT_RUN | Needs end-to-end/manual QA on final build.
+G14 | NOT_RUN | Needs end-to-end/manual QA on final build.
+G15 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+G16 | NOT_RUN | Needs end-to-end/manual QA on final build.
+G17 | NOT_APPLICABLE | Other platform or absent optional feature.
+G18 | NOT_APPLICABLE | Other platform or absent optional feature.
+G19 | NOT_RUN | Needs end-to-end/manual QA on final build.
+G20 | NOT_APPLICABLE | Other platform or absent optional feature.
+G21 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+G22 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+H1 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+H2 | NOT_APPLICABLE | Other platform or absent optional feature.
+H3 | NOT_RUN | Needs end-to-end/manual QA on final build.
+H12 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+H4 | NOT_APPLICABLE | Other platform or absent optional feature.
+H5 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+H6 | NOT_RUN | Needs end-to-end/manual QA on final build.
+H7 | NOT_RUN | Needs end-to-end/manual QA on final build.
+H8 | NOT_RUN | Needs end-to-end/manual QA on final build.
+H9 | NOT_RUN | Needs end-to-end/manual QA on final build.
+H10 | NOT_RUN | Needs end-to-end/manual QA on final build.
+H11 | NOT_APPLICABLE | Other platform or absent optional feature.
+I1 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+I2 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+I3 | NOT_RUN | Needs end-to-end/manual QA on final build.
+I4 | NOT_RUN | Needs end-to-end/manual QA on final build.
+I5 | PLATFORM_QA | Local SDK requests/resume inspected; actual rewarded completion, cancellation, long-open ad and iframe activation still need GD preview.
+I6 | NOT_RUN | Needs end-to-end/manual QA on final build.
+I7 | NOT_RUN | Needs end-to-end/manual QA on final build.
+I8 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+J1 | PARTIAL | Ads/background pause covered. Existing Unity/Mirra focus behavior also pauses when iframe loses focus; strict click-outside behavior remains open.
+J2 | NOT_RUN | Needs end-to-end/manual QA on final build.
+J3 | NOT_RUN | Needs end-to-end/manual QA on final build.
+J4 | NOT_RUN | Needs end-to-end/manual QA on final build.
+J5 | PLATFORM_QA | Local SDK requests/resume inspected; actual rewarded completion, cancellation, long-open ad and iframe activation still need GD preview.
+J6 | NOT_RUN | Needs end-to-end/manual QA on final build.
+J7 | NOT_RUN | Needs end-to-end/manual QA on final build.
+J8 | NOT_RUN | Needs end-to-end/manual QA on final build.
+K1 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+K2 | NOT_APPLICABLE | Other platform or absent optional feature.
+K3 | NOT_APPLICABLE | Other platform or absent optional feature.
+K4 | NOT_APPLICABLE | Other platform or absent optional feature.
+K5 | NOT_APPLICABLE | Other platform or absent optional feature.
+K6 | NOT_APPLICABLE | Other platform or absent optional feature.
+K7 | NOT_APPLICABLE | Other platform or absent optional feature.
+K8 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+K9 | NOT_APPLICABLE | Other platform or absent optional feature.
+K10 | NOT_APPLICABLE | Other platform or absent optional feature.
+L1 | NOT_APPLICABLE | Other platform or absent optional feature.
+L2 | NOT_APPLICABLE | Other platform or absent optional feature.
+L3 | NOT_APPLICABLE | Other platform or absent optional feature.
+L4 | NOT_APPLICABLE | Other platform or absent optional feature.
+L5 | NOT_APPLICABLE | Other platform or absent optional feature.
+L6 | NOT_APPLICABLE | Other platform or absent optional feature.
+L7 | NOT_APPLICABLE | Other platform or absent optional feature.
+L8 | NOT_APPLICABLE | Other platform or absent optional feature.
+L9 | NOT_APPLICABLE | Other platform or absent optional feature.
+L10 | NOT_APPLICABLE | Other platform or absent optional feature.
+L11 | NOT_APPLICABLE | Other platform or absent optional feature.
+L12 | NOT_APPLICABLE | Other platform or absent optional feature.
+L13 | NOT_APPLICABLE | Other platform or absent optional feature.
+L14 | NOT_APPLICABLE | Other platform or absent optional feature.
+L15 | NOT_APPLICABLE | Other platform or absent optional feature.
+M1 | NOT_RUN | Needs end-to-end/manual QA on final build.
+M2 | NOT_RUN | Needs end-to-end/manual QA on final build.
+M3 | NOT_RUN | Needs end-to-end/manual QA on final build.
+M4 | NOT_RUN | Needs end-to-end/manual QA on final build.
+M5 | NOT_RUN | Needs end-to-end/manual QA on final build.
+M6 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+M7 | NOT_RUN | Needs end-to-end/manual QA on final build.
+M8 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+M9 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+M10 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+M11 | NOT_RUN | Needs end-to-end/manual QA on final build.
+M12 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+M13 | NOT_RUN | Needs end-to-end/manual QA on final build.
+M14 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+M15 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.
+M16 | NOT_APPLICABLE | Other platform or absent optional feature.
+M17 | NOT_APPLICABLE | Other platform or absent optional feature.
+M18 | NOT_APPLICABLE | Other platform or absent optional feature.
+M19 | NOT_APPLICABLE | Other platform or absent optional feature.
+M20 | NOT_APPLICABLE | Other platform or absent optional feature.
+M21 | NOT_APPLICABLE | Other platform or absent optional feature.
+M22 | NOT_APPLICABLE | Other platform or absent optional feature.
+M23 | NOT_APPLICABLE | Other platform or absent optional feature.
+M24 | SOURCE | Reviewed applicable code/configuration; device behavior not fully certified.

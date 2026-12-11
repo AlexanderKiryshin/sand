@@ -36,7 +36,7 @@ public sealed class ThemeBackgroundImportSettings : AssetPostprocessor
         var settings = importer.GetPlatformTextureSettings(platform);
         settings.name = platform;
         settings.overridden = true;
-        settings.maxTextureSize = 2048;
+        settings.maxTextureSize = platform == "WebGL" && SandPlatform.IsGameDistribution ? 1024 : 2048;
         settings.format = format;
         settings.textureCompression = TextureImporterCompression.CompressedHQ;
         settings.crunchedCompression = true;

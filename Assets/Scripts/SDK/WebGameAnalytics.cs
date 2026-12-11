@@ -25,6 +25,7 @@ public sealed class WebGameAnalytics : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Bootstrap()
     {
+        if (SandPlatform.IsGameDistribution) return;
 #if UNITY_WEBGL && !UNITY_EDITOR
         if (instance != null) return;
         var root = new GameObject("WebGameAnalytics"); DontDestroyOnLoad(root);
@@ -34,6 +35,7 @@ public sealed class WebGameAnalytics : MonoBehaviour
 
     public static void Report(string name, Dictionary<string, object> data)
     {
+        if (SandPlatform.IsGameDistribution) return;
         if (GameProgressStore.IsPreview) return;
 #if UNITY_WEBGL && !UNITY_EDITOR
         if (instance == null) Bootstrap();

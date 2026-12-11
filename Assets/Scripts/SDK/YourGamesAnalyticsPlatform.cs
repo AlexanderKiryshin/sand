@@ -11,6 +11,7 @@ namespace YG
 #endif
         public void InitMetrica()
         {
+            if (SandPlatform.IsGameDistribution) return;
             var settings = YG2.infoYG.Metrica;
             if (!settings.enable || !settings.useYandexMetrica || settings.metricaCounterID <= 0) return;
 #if UNITY_WEBGL && !UNITY_EDITOR

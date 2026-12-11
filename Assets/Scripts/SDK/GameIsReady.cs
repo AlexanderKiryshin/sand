@@ -40,7 +40,7 @@ public class GameIsReady : MonoBehaviour
     private static void RefreshGameplay()
     {
         if (!readyReported || !GameSdkReadiness.IsReady) return;
-        bool playing = levelPlaying && openWindows.Count == 0;
+        bool playing = levelPlaying && openWindows.Count == 0 && !GameDistributionSession.BlocksGameplay;
         if (playing == gameplayReported) return;
         gameplayReported = playing;
         if (playing) MirraSDK.Analytics.GameplayStart();

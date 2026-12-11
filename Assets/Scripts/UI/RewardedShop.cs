@@ -82,7 +82,7 @@ public class RewardedShop : MonoBehaviour
         yield return new WaitUntil(() => GameSdkReadiness.IsReady);
         if (this == null) yield break;
         LoadDataOrInit();
-        RestorePurchases();
+        if (SandPlatform.PurchasesAllowed) RestorePurchases();
         SetCurrencies();
         if (LocalizationManager.Instance != null)
         {
@@ -233,6 +233,7 @@ public class RewardedShop : MonoBehaviour
 
     private void LoadDataOrInit()
     {
+        if (SandPlatform.IsGameDistribution) { IsAdActive = true; return; }
         try
         {
             IsAdActive = !GameProgressStore.GetBool("no_ads")
@@ -316,6 +317,7 @@ public class RewardedShop : MonoBehaviour
 
     private void Purchase(string tag)
     {
+        if (!SandPlatform.PurchasesAllowed) return;
         if (purchasePending || !GameSdkReadiness.IsReady || !IsShopProduct(tag)) return;
         if (tag == RemoveAdTag)
         {

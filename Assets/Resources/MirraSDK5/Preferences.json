@@ -79,11 +79,28 @@
                     {
                         "key": "Logger_PropertyGroup.Visible",
                         "value": true
+                    },
+                    {
+                        "key": "Framework_PropertyGroup.Override",
+                        "value": true
+                    },
+                    {
+                        "key": "GameDistribution_PropertyGroup.Override",
+                        "value": true
                     }
                 ],
                 "intCollection": [],
                 "floatCollection": [],
-                "stringCollection": []
+                "stringCollection": [
+                    {
+                        "key": "Framework_PropertyGroup",
+                        "value": "{\"forcePlatformType\":\"GameDistribution\"}"
+                    },
+                    {
+                        "key": "GameDistribution_PropertyGroup",
+                        "value": "{\"gameId\":\"0297ed464d854e1e947dfb38a706c8d4\",\"adsDebug\":false,\"adsAutoplay\":false,\"adsLocale\":\"en\",\"interstitialInterval\":120.0}"
+                    }
+                ]
             }
         }
     ]

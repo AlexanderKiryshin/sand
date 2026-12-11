@@ -44,7 +44,7 @@ public class AudioSettingsMenu : MonoBehaviour
             && (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift)))
             UnlockAllLevels();
 #endif
-        if (IsOpen && Input.GetKeyDown(KeyCode.Escape)) Close();
+        if (!SandPlatform.IsGameDistribution && IsOpen && Input.GetKeyDown(KeyCode.Escape)) Close();
     }
 
     private void BuildMenu()

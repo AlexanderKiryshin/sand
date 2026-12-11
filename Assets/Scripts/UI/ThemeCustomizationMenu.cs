@@ -192,7 +192,7 @@ public sealed class ThemeCustomizationMenu : MonoBehaviour
         float scale=Mathf.Max(.001f,canvas.scaleFactor);Rect safe=Screen.safeArea;
         opener.anchoredPosition=new Vector2(safe.xMin/scale+104,-(Screen.height-safe.yMax)/scale-104);
         if(!embedded)card.localScale=Vector3.one*Mathf.Max(.1f,Mathf.Min(1,(safe.width/scale-40)/700,(safe.height/scale-40)/1100));
-        if(!restored && GameSdkReadiness.IsReady)
+        if(SandPlatform.PurchasesAllowed && !restored && GameSdkReadiness.IsReady)
         {
             restored=true;
             try { MirraSDK.Payments.RestorePurchases(data=> {
@@ -212,7 +212,7 @@ public sealed class ThemeCustomizationMenu : MonoBehaviour
             var paper=(RectTransform)backgroundViewer.GetChild(0);
             paper.localScale=Vector3.one*Mathf.Max(.1f,Mathf.Min(1,(safe.width/scale-40)/700,(safe.height/scale-40)/1240));
         }
-        if(IsOpen && Input.GetKeyDown(KeyCode.Escape)) {if(backgroundViewer.gameObject.activeSelf)backgroundViewer.gameObject.SetActive(false);else Close();}
+        if(!SandPlatform.IsGameDistribution && IsOpen && Input.GetKeyDown(KeyCode.Escape)) {if(backgroundViewer.gameObject.activeSelf)backgroundViewer.gameObject.SetActive(false);else Close();}
         if(IsOpen && Time.unscaledTime>=readinessRefresh) {readinessRefresh=Time.unscaledTime+.5f;Refresh();}
     }
     public void Open() {var shop=FindObjectOfType<CosmeticShopTabs>(true);if(shop!=null){shop.OpenCategory(Category);return;}if(overlay==null||IsOpen)return;previousTime=Time.timeScale;Time.timeScale=0;overlay.SetAsLastSibling();overlay.gameObject.SetActive(true);Choose(ThemeCatalog.SelectedFor(Category));}

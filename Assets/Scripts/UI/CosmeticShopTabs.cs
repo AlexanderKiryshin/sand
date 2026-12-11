@@ -22,12 +22,15 @@ public sealed class CosmeticShopTabs : MonoBehaviour
         tabWidth=width;
         bundleContent=bundles.GetComponent<ScrollRect>().content;
         bundleCards=bundleContent.GetComponentsInChildren<NatureBundleShopCard>(true);
-        float step=(width-64)/5;
+        int count = SandPlatform.PurchasesAllowed ? 5 : 4;
+        float step=(width-64)/count;
+        int visibleIndex = 0;
         for(int i=0;i<5;i++)
         {
+            if (!SandPlatform.PurchasesAllowed && i == 1) continue;
             int tab=i;
             var go=new GameObject("ShopTab_"+i,typeof(RectTransform),typeof(Image),typeof(Button));go.transform.SetParent(card,false);
-            var rect=(RectTransform)go.transform;rect.sizeDelta=new Vector2(step-8,64);rect.anchoredPosition=new Vector2((i-2)*step,card.rect.height*.5f-160);
+            var rect=(RectTransform)go.transform;rect.sizeDelta=new Vector2(step-8,64);rect.anchoredPosition=new Vector2((visibleIndex++-(count-1)*.5f)*step,card.rect.height*.5f-160);
             faces[i]=go.GetComponent<Image>();faces[i].sprite=HintUiSprites.RoundedPanel;faces[i].type=Image.Type.Sliced;
             go.GetComponent<Button>().onClick.AddListener(()=>Select(tab));
             var text=new GameObject("TabLabel",typeof(RectTransform),typeof(TextMeshProUGUI));text.transform.SetParent(go.transform,false);
@@ -48,7 +51,7 @@ public sealed class CosmeticShopTabs : MonoBehaviour
     }
     public void Select(int tab)
     {
-        if(!CanClose)return;
+        if(!CanClose || (!SandPlatform.PurchasesAllowed && tab == 1))return;
         bool hasBundles=RefreshBundles();
         SelectedTab=tab==1 && !hasBundles?0:Mathf.Clamp(tab,0,4);resources.gameObject.SetActive(SelectedTab==0);bundles.gameObject.SetActive(SelectedTab==1);
         if(Attach()){if(SelectedTab>=2)menu.ShowEmbedded((ThemeCatalog.Part)(SelectedTab-2));else menu.HideEmbedded();}
@@ -67,6 +70,7 @@ public sealed class CosmeticShopTabs : MonoBehaviour
     }
     private bool RefreshBundles()
     {
+        if (!SandPlatform.PurchasesAllowed) return false;
         bool hasBundles=false;float cursor=-8;
         foreach(var entry in bundleCards)
         {

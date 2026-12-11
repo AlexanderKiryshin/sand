@@ -13,7 +13,7 @@ PlayerSettings:
   useOnDemandResources: 0
   accelerometerFrequency: 60
   companyName: DefaultCompany
-  productName: sand
+  productName: Sand Pictures Color Sorting
   defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
   m_SplashScreenBackgroundColor: {r: 0.13725491, g: 0.12156863, b: 0.1254902, a: 1}
@@ -141,7 +141,7 @@ PlayerSettings:
   loadStoreDebugModeEnabled: 0
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
-  bundleVersion: 0.1
+  bundleVersion: 0.1.41
   preloadedAssets: []
   metroInputSource: 0
   wsaTransparentSwapchain: 0
@@ -440,13 +440,13 @@ PlayerSettings:
   openGLRequireES32: 0
   m_TemplateCustomTags:
     AUTO_SYNC_PERSISTENT_DATA_PATH: 
-    DESKTOP_ASPECT_RATIO: 
+    DESKTOP_ASPECT_RATIO: 0.5625
     DEVICE_PIXEL_RATIO: 
-    LANDSCAPE_ONLY: 
+    LANDSCAPE_ONLY: false
     MATCH_WEBGL_TO_CANVAS_SIZE: 
     MOBILE_LANDSCAPE_ASPECT_RATIO: 
     MOBILE_PORTRAIT_ASPECT_RATIO: 
-    PORTRAIT_ONLY: 
+    PORTRAIT_ONLY: true
     PRODUCT_DESCRIPTION: 
   mobileMTRendering:
     Android: 1
@@ -704,13 +704,13 @@ PlayerSettings:
   webGLTemplate: PROJECT:MirraGamesTemplate-1.0.3
   webGLAnalyzeBuildSize: 0
   webGLUseEmbeddedResources: 0
-  webGLCompressionFormat: 0
+  webGLCompressionFormat: 1
   webGLWasmArithmeticExceptions: 0
   webGLLinkerTarget: 1
   webGLThreadsSupport: 0
-  webGLDecompressionFallback: 0
+  webGLDecompressionFallback: 1
   webGLInitialMemorySize: 32
-  webGLMaximumMemorySize: 2048
+  webGLMaximumMemorySize: 512
   webGLMemoryGrowthMode: 2
   webGLMemoryLinearGrowthStep: 16
   webGLMemoryGeometricGrowthStep: 0.2
@@ -723,7 +723,7 @@ PlayerSettings:
     PS4: PLUGIN_YG_2;Metrica_yg;TMP_YG2
     PS5: PLUGIN_YG_2;Metrica_yg;TMP_YG2
     Standalone: YOUTUBE_PLAYABLES;PLUGIN_YG_2;Metrica_yg;TMP_YG2
-    WebGL: PLUGIN_YG_2;Metrica_yg;TMP_YG2
+    WebGL: PLUGIN_YG_2;Metrica_yg;TMP_YG2;SAND_GAMEDISTRIBUTION
     Windows Store Apps: PLUGIN_YG_2;Metrica_yg;TMP_YG2
     XboxOne: PLUGIN_YG_2;Metrica_yg;TMP_YG2
     iPhone: PLUGIN_YG_2;Metrica_yg;TMP_YG2
@@ -734,6 +734,7 @@ PlayerSettings:
   il2cppCompilerConfiguration: {}
   il2cppCodeGeneration:
     Android: 1
+    WebGL: 1
   managedStrippingLevel:
     Android: 2
     EmbeddedLinux: 1
@@ -746,7 +747,7 @@ PlayerSettings:
     Stadia: 1
     Standalone: 4
     VisionOS: 1
-    WebGL: 1
+    WebGL: 2
     Windows Store Apps: 1
     XboxOne: 1
     iPhone: 1

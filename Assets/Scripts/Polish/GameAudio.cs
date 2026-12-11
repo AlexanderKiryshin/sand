@@ -136,11 +136,13 @@ public class GameAudio : MonoBehaviour
     }
 
     // Audio preferences belong to this device and must be ready before SDK/cloud initialization.
-    private static bool ReadPreference(string key) => GameProgressStore.IsPreview
+    private static bool ReadPreference(string key) => SandPlatform.IsGameDistribution
+        ? GameDistributionLocalStore.GetInt(key, 1) != 0 : GameProgressStore.IsPreview
         ? GameProgressStore.GetBool(key, true) : PlayerPrefs.GetInt(key, 1) != 0;
 
     private static void SavePreference(string key, bool value)
     {
+        if (SandPlatform.IsGameDistribution) { GameDistributionLocalStore.SetInt(key, value ? 1 : 0); GameDistributionLocalStore.Flush(); return; }
         if (GameProgressStore.IsPreview) { GameProgressStore.SetBool(key, value); return; }
         PlayerPrefs.SetInt(key, value ? 1 : 0);
         PlayerPrefs.Save();

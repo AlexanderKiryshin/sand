@@ -15,7 +15,7 @@ public class LevelSelectUI : MonoBehaviour
         Canvas canvas = FindObjectOfType<Canvas>();
         if (canvas != null && canvas.GetComponent<ThemeCustomizationMenu>() == null)
             canvas.gameObject.AddComponent<ThemeCustomizationMenu>();
-        if (canvas != null && canvas.GetComponent<NatureBackgroundOffer>() == null)
+        if (SandPlatform.PurchasesAllowed && canvas != null && canvas.GetComponent<NatureBackgroundOffer>() == null)
             canvas.gameObject.AddComponent<NatureBackgroundOffer>();
     }
 

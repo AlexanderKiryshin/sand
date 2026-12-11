@@ -201,6 +201,7 @@ public class GameUI : MonoBehaviour
 
     private void EnsureSlotButton()
     {
+        if (SandPlatform.IsGameDistribution) return;
         if (addSlotButton != null || conveyorLabel == null) return;
         var go = new GameObject("AddConveyorSlot", typeof(RectTransform), typeof(Image), typeof(Button));
         go.transform.SetParent(conveyorLabel.transform.parent, false);

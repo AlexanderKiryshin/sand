@@ -30,6 +30,7 @@ public static class GameProgressStore
     {
         get
         {
+            if (SandPlatform.IsGameDistribution) return false;
             try
             {
                 return GameSdkReadiness.IsReady;
@@ -43,6 +44,7 @@ public static class GameProgressStore
 
     public static bool HasKey(string key)
     {
+        if (SandPlatform.IsGameDistribution) return GameDistributionLocalStore.HasKey(key);
 #if UNITY_EDITOR
         if (IsPreview) return preview.ContainsKey(key);
 #endif
@@ -56,6 +58,7 @@ public static class GameProgressStore
 
     public static int GetInt(string key, int defaultValue = 0)
     {
+        if (SandPlatform.IsGameDistribution) return GameDistributionLocalStore.GetInt(key, defaultValue);
 #if UNITY_EDITOR
         if (IsPreview) return PreviewGet(key, defaultValue);
 #endif
@@ -69,6 +72,7 @@ public static class GameProgressStore
 
     public static void SetInt(string key, int value)
     {
+        if (SandPlatform.IsGameDistribution) { GameDistributionLocalStore.SetInt(key, value); return; }
 #if UNITY_EDITOR
         if (IsPreview) { preview[key] = value; return; }
 #endif
@@ -83,6 +87,7 @@ public static class GameProgressStore
 
     public static float GetFloat(string key, float defaultValue = 0f)
     {
+        if (SandPlatform.IsGameDistribution) return GameDistributionLocalStore.GetFloat(key, defaultValue);
 #if UNITY_EDITOR
         if (IsPreview) return PreviewGet(key, defaultValue);
 #endif
@@ -96,6 +101,7 @@ public static class GameProgressStore
 
     public static void SetFloat(string key, float value)
     {
+        if (SandPlatform.IsGameDistribution) { GameDistributionLocalStore.SetFloat(key, value); return; }
 #if UNITY_EDITOR
         if (IsPreview) { preview[key] = value; return; }
 #endif
@@ -110,6 +116,8 @@ public static class GameProgressStore
 
     public static bool GetBool(string key, bool defaultValue = false)
     {
+        if (SandPlatform.IsGameDistribution && key == "no_ads") return false;
+        if (SandPlatform.IsGameDistribution) return GameDistributionLocalStore.GetInt(key, defaultValue ? 1 : 0) != 0;
 #if UNITY_EDITOR
         if (IsPreview) return PreviewGet(key, defaultValue);
 #endif
@@ -123,6 +131,7 @@ public static class GameProgressStore
 
     public static void SetBool(string key, bool value)
     {
+        if (SandPlatform.IsGameDistribution) { GameDistributionLocalStore.SetInt(key, value ? 1 : 0); return; }
 #if UNITY_EDITOR
         if (IsPreview) { preview[key] = value; return; }
 #endif
@@ -137,6 +146,7 @@ public static class GameProgressStore
 
     public static void Save()
     {
+        if (SandPlatform.IsGameDistribution) { GameDistributionLocalStore.Flush(); return; }
         if (IsPreview) return;
         if (UseMirra)
         {

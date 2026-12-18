@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>Separate effects, sand and music voices; all clips are loaded once.</summary>
@@ -6,6 +7,7 @@ public class GameAudio : MonoBehaviour
 {
     private const string SoundsKey = "sand_audio_sounds";
     private const string MusicKey = "sand_audio_music";
+    private static readonly HashSet<object> playbackPauseSources = new HashSet<object>();
     [SerializeField] private AudioSource audioSource;
     [SerializeField, Range(0f, 1f)] private float effectsVolume = .65f;
     [SerializeField, Range(0f, 1f)] private float sandVolume = .42f;
@@ -23,10 +25,39 @@ public class GameAudio : MonoBehaviour
     private SandPourAnimator pourAnimator;
     private LevelIntroSandAnimator introAnimator;
     private WinConditionChecker winChecker;
-    private bool applicationPaused, applicationUnfocused;
+    private bool applicationPaused, applicationUnfocused, platformPaused;
+    private bool PlaybackSuspended => applicationPaused || applicationUnfocused || platformPaused || playbackPauseSources.Count > 0;
     private float lastGrainTime = -10f, lastTapTime = -10f, lastFilledTime = -10f;
     private float completionDelay = -1f;
     private int grainsThisFrame;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetPlaybackPauses() => playbackPauseSources.Clear();
+
+    // Keep each request independent: a late close must not resume a newer ad.
+    public static void SetPlaybackSuspended(object source, bool suspended)
+    {
+        if (source == null) return;
+        bool changed = suspended ? playbackPauseSources.Add(source) : playbackPauseSources.Remove(source);
+        if (changed && Instance != null) Instance.ApplySettings();
+    }
+
+    private void OnEnable()
+    {
+        YG.YG2.onPauseGame += HandlePlatformPause;
+        YG.YG2.onOpenAnyAdv += RefreshPlatformPause;
+        YG.YG2.onCloseAnyAdv += RefreshPlatformPause;
+        YG.YG2.onErrorAnyAdv += RefreshPlatformPause;
+        RefreshPlatformPause();
+    }
+
+    private void RefreshPlatformPause() => HandlePlatformPause(YG.YG2.isPauseGame);
+
+    private void HandlePlatformPause(bool paused)
+    {
+        platformPaused = paused || YG.YG2.nowAdsShow;
+        if (sandSource != null) ApplySettings();
+    }
 
     private void Awake()
     {
@@ -72,7 +103,7 @@ public class GameAudio : MonoBehaviour
 
     private void Update()
     {
-        bool suspended = applicationPaused || applicationUnfocused;
+        bool suspended = PlaybackSuspended;
         audioSource.mute = !SoundsEnabled || suspended;
         sandSource.mute = !SoundsEnabled || suspended;
         musicSource.mute = !MusicEnabled || suspended;
@@ -116,7 +147,7 @@ public class GameAudio : MonoBehaviour
 
     private void ApplySettings()
     {
-        bool suspended = applicationPaused || applicationUnfocused;
+        bool suspended = PlaybackSuspended;
         audioSource.volume = effectsVolume;
         audioSource.mute = !SoundsEnabled || suspended;
         sandSource.mute = !SoundsEnabled || suspended;
@@ -184,7 +215,7 @@ public class GameAudio : MonoBehaviour
 
     private void PlayEffect(AudioClip clip, float volume = 1f)
     {
-        if (SoundsEnabled && !applicationPaused && !applicationUnfocused && clip != null && isActiveAndEnabled)
+        if (SoundsEnabled && !PlaybackSuspended && clip != null && isActiveAndEnabled)
             audioSource.PlayOneShot(clip, volume);
     }
 
@@ -192,6 +223,10 @@ public class GameAudio : MonoBehaviour
     private void OnApplicationPause(bool paused) { applicationPaused = paused; if (sandSource != null) ApplySettings(); }
     private void OnDisable()
     {
+        YG.YG2.onPauseGame -= HandlePlatformPause;
+        YG.YG2.onOpenAnyAdv -= RefreshPlatformPause;
+        YG.YG2.onCloseAnyAdv -= RefreshPlatformPause;
+        YG.YG2.onErrorAnyAdv -= RefreshPlatformPause;
         if (audioSource != null) audioSource.Stop();
         if (sandSource != null) sandSource.Stop();
         if (musicSource != null) musicSource.Stop();

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using MirraGames.SDK;
 using UnityEngine;
 
@@ -13,6 +14,7 @@ public class AdManager : MonoBehaviour
     private Action onInterstitialClosed;
     private bool isWindowOpen;
     private float lastRewardedTime = -999f;
+    private readonly HashSet<object> audioPauseSources = new HashSet<object>();
 
     [SerializeField] private float rewardedMinInterval;
     [SerializeField] private bool disablePeriodicAds = true;
@@ -29,17 +31,13 @@ public class AdManager : MonoBehaviour
         }
     }
 
-    public bool CanStartRewarded(bool requireAdView = false)
+    public bool CanStartRewarded()
     {
+        // The no_ads purchase disables interstitials only; rewards always require a video.
         if (rewardedAttempt != null && !rewardedAttempt.IsSettled) return false;
         if (rewardedMinInterval > 0f && Time.unscaledTime - lastRewardedTime < rewardedMinInterval)
         {
             return false;
-        }
-
-        if (!requireAdView && GameProgressStore.GetBool("no_ads"))
-        {
-            return true;
         }
 
         if (!GameSdkReadiness.IsReady) return false;
@@ -54,21 +52,23 @@ public class AdManager : MonoBehaviour
         }
     }
 
-    public void StartRewarded(string progressMarker, string placementName, Action onSuccess, Action onNotReady, bool requireAdView = false)
+    public void StartRewarded(string progressMarker, string placementName, Action onSuccess, Action onNotReady)
     {
-        if (!CanStartRewarded(requireAdView)) { onNotReady?.Invoke(); return; }
+        if (!CanStartRewarded()) { onNotReady?.Invoke(); return; }
         progress = progressMarker;
         placement = placementName;
         bool adOpened = false;
         RewardedAttempt attempt = null;
         attempt = new RewardedAttempt(() =>
         {
+            ResumeAudio(attempt);
             if (rewardedAttempt == attempt) rewardedAttempt = null;
             RestoreTimeScale();
             if (adOpened) Analytic.RewardedWatched(progressMarker, placementName);
             onSuccess?.Invoke();
         }, () =>
         {
+            ResumeAudio(attempt);
             if (rewardedAttempt == attempt) rewardedAttempt = null;
             RestoreTimeScale();
             onNotReady?.Invoke();
@@ -76,10 +76,10 @@ public class AdManager : MonoBehaviour
         rewardedAttempt = attempt;
         requestStartedAt = Time.realtimeSinceStartup;
         lastRewardedTime = Time.unscaledTime;
-        if (!requireAdView && GameProgressStore.GetBool("no_ads")) { attempt.Complete(true); return; }
         Analytic.RewardedStarted(progressMarker, placementName);
         try
         {
+            PauseAudio(attempt);
             // Installed SDK signature is (onOpen, onClose(isSuccess), tag).
             MirraSDK.Ads.InvokeRewarded(() =>
             {
@@ -93,6 +93,7 @@ public class AdManager : MonoBehaviour
 
     public void ShowInterstitial(Action onClosed = null)
     {
+        object audioPauseSource = new object();
         onInterstitialClosed = onClosed;
 
         if (!GameSdkReadiness.IsReady || GameProgressStore.GetBool("no_ads"))
@@ -107,12 +108,17 @@ public class AdManager : MonoBehaviour
             {
                 string progressMarker = ProgressSaveService.CurrentLevelIndex.ToString();
                 bool adOpened = false;
+                PauseAudio(audioPauseSource);
                 MirraSDK.Ads.InvokeInterstitial(() =>
                 {
                     if (adOpened) return;
                     adOpened = true;
                     Analytic.AdShown(progressMarker, "interstitial", "interstitial");
-                }, _ => HandleInterstitialClosed());
+                }, _ =>
+                {
+                    ResumeAudio(audioPauseSource);
+                    HandleInterstitialClosed();
+                });
             }
             else
             {
@@ -121,8 +127,28 @@ public class AdManager : MonoBehaviour
         }
         catch
         {
+            ResumeAudio(audioPauseSource);
             HandleInterstitialClosed();
         }
+    }
+
+    private void PauseAudio(object source)
+    {
+        audioPauseSources.Add(source);
+        GameAudio.SetPlaybackSuspended(source, true);
+    }
+
+    private void ResumeAudio(object source)
+    {
+        audioPauseSources.Remove(source);
+        GameAudio.SetPlaybackSuspended(source, false);
+    }
+
+    private void OnDestroy()
+    {
+        foreach (object source in audioPauseSources) GameAudio.SetPlaybackSuspended(source, false);
+        audioPauseSources.Clear();
+        if (instance == this) instance = null;
     }
 
     public void OnWindowEnabled(bool enabled)

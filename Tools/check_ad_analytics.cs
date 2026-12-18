@@ -4,6 +4,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
+public static class GameAudio
+{
+    public static void SetPlaybackSuspended(object source, bool suspended) { }
+}
+
 namespace UnityEngine
 {
     public class GameObject { public bool activeSelf=true; public bool activeInHierarchy => activeSelf; public void SetActive(bool active) { activeSelf=active; } }
@@ -277,6 +282,7 @@ public static class AdAnalyticsChecks
     }
     public static void Main()
     {
+        CheckNoAdsRewarded();
         CheckGameplayLifecycle();
         var earlyManager = Reset();
         WebGameAnalytics.Events.Clear();
@@ -284,8 +290,8 @@ public static class AdAnalyticsChecks
         MirraGames.SDK.MirraSDK.AdsAccesses = 0;
         MirraGames.SDK.MirraSDK.Time.Writes = 0;
         int earlySuccess = 0, earlyUnavailable = 0, earlyClosed = 0;
-        Require(!earlyManager.CanStartRewarded(true), "Rewarded is unavailable until SDK initialization");
-        earlyManager.StartRewarded("299", "magnet", () => earlySuccess++, () => earlyUnavailable++, true);
+        Require(!earlyManager.CanStartRewarded(), "Rewarded is unavailable until SDK initialization");
+        earlyManager.StartRewarded("299", "magnet", () => earlySuccess++, () => earlyUnavailable++);
         UnityEngine.Time.timeScale = 0;
         earlyManager.ShowInterstitial(() => earlyClosed++);
         Require(MirraGames.SDK.MirraSDK.AdsAccesses == 0 && MirraGames.SDK.MirraSDK.Time.Writes == 0,
@@ -327,12 +333,6 @@ public static class AdAnalyticsChecks
         manager = Reset(); MirraGames.SDK.MirraSDK.Ads.IsRewardedReady = false;
         manager.StartRewarded("299", "magnet", null, null);
         Require((Count("interstitial_shown") + Count("rewarded_shown")) == 0, "Unavailable rewarded");
-        manager = Reset(); GameProgressStore.NoAds = true;
-        manager.StartRewarded("299", "magnet", () => success++, null); manager.ShowInterstitial();
-        Require((Count("interstitial_shown") + Count("rewarded_shown")) == 0 && Count("video_ads_success") == 0 && Count("video_ads_available") == 0, "No-ads bonus is not an ad");
-        manager.StartRewarded("299", "slot", null, null, true);
-        MirraGames.SDK.MirraSDK.Ads.Open(); MirraGames.SDK.MirraSDK.Ads.Close(true);
-        Require((Count("interstitial_shown") + Count("rewarded_shown")) == 1, "Required ad still records an impression with no-ads enabled");
         manager = Reset(); int closed = 0; manager.ShowInterstitial(() => closed++);
         ads = MirraGames.SDK.MirraSDK.Ads;
         Require((Count("interstitial_shown") + Count("rewarded_shown")) == 0, "Interstitial request is not an impression");
@@ -442,6 +442,44 @@ public static class AdAnalyticsChecks
         Console.WriteLine("AD_ANALYTICS_CHECKS_PASS");
         Console.WriteLine("PURCHASE_ANALYTICS_CHECKS_PASS");
         Console.WriteLine("BOOSTER_LEVEL_FUNNEL_CHECKS_PASS");
+    }
+
+    private static void CheckNoAdsRewarded()
+    {
+        foreach (string placement in new[] { "magnet", "fill", "shuffle", "x2_gold", "cosmetic_theme_1", "conveyor_slot", "shop_coins_100", "skip_level" })
+        {
+            foreach (bool watched in new[] { false, true })
+            {
+                var manager = Reset(); GameProgressStore.NoAds = true;
+                int success = 0, failure = 0, closed = 0;
+                manager.ShowInterstitial(() => closed++);
+                var ads = MirraGames.SDK.MirraSDK.Ads;
+                Require(closed == 1 && ads.Open == null, "No-ads must suppress interstitials");
+                manager.StartRewarded("299", placement, () => success++, () => failure++);
+                Require(success == 0 && failure == 0 && ads.Open != null && ads.Close != null,
+                    "No-ads granted " + placement + " without showing rewarded video");
+                Require(!manager.CanStartRewarded(), "Pending rewarded must block another request");
+                ads.Open();
+                Require(success == 0, "Opening rewarded must not grant a reward");
+                ads.Close(watched); ads.Close(true);
+                Require(success == (watched ? 1 : 0) && failure == (watched ? 0 : 1),
+                    "No-ads must reward only completed video, exactly once: " + placement);
+                Require(Count("rewarded_shown") == 1 && Count("video_ads_success") == (watched ? 1 : 0),
+                    "No-ads rewarded analytics must track the actual video result");
+            }
+        }
+        foreach (bool ready in new[] { false, true })
+        {
+            var manager = Reset(); GameProgressStore.NoAds = true;
+            MirraGames.SDK.MirraSDK.IsInitialized = ready;
+            MirraGames.SDK.MirraSDK.Ads.IsRewardedReady = false;
+            int success = 0, failure = 0;
+            Require(!manager.CanStartRewarded(), "No-ads must not bypass SDK/ad readiness");
+            manager.StartRewarded("299", "magnet", () => success++, () => failure++);
+            Require(success == 0 && failure == 1, "Unavailable video must never grant a no-ads reward");
+        }
+        MirraGames.SDK.MirraSDK.IsInitialized = true;
+        Console.WriteLine("NO_ADS_REWARDED_CHECKS_PASS: 8 placements, complete/cancel/duplicate callbacks, unavailable SDK/video, interstitial suppression");
     }
 }
 

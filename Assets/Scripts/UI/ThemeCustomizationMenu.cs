@@ -251,7 +251,7 @@ public sealed class ThemeCustomizationMenu : MonoBehaviour
                 if(CoinManager.instance!=null&&CoinManager.instance.TryToSpendCoins(ThemeCatalog.CoinPrice(theme,part))) {ThemeCatalog.Acquire(theme,part,"coins");} Refresh();break;
             case ThemeCatalog.Access.Rewarded:
                 if(AdManager.instance==null||!AdManager.instance.CanStartRewarded())return;
-                pending=true;Refresh();AdManager.instance.StartRewarded(ProgressSaveService.CurrentLevelIndex.ToString(),"cosmetic_theme_"+theme,()=> {ThemeCatalog.Acquire(theme,part,GameProgressStore.GetBool("no_ads")?"no_ads_bonus":"rewarded");Finish();},Finish);break;
+                pending=true;Refresh();AdManager.instance.StartRewarded(ProgressSaveService.CurrentLevelIndex.ToString(),"cosmetic_theme_"+theme,()=> {ThemeCatalog.Acquire(theme,part,"rewarded");Finish();},Finish);break;
             case ThemeCatalog.Access.Money:
                 if(!TryPrice(theme,part,out _))return;
                 pending=true;Refresh();bool settled=false;

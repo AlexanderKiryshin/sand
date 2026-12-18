@@ -194,7 +194,7 @@ public class RewardedShop : MonoBehaviour
     {
         if (rewardedGoldButton == null) return;
         rewardedGoldButton.interactable = !rewardedGoldPending && AdManager.instance != null
-            && AdManager.instance.CanStartRewarded(true);
+            && AdManager.instance.CanStartRewarded();
         if (rewardedGoldLabel != null)
             rewardedGoldLabel.text = CampaignText.Get(rewardedGoldPending ? "ad_wait" : "watch_ad");
     }
@@ -203,12 +203,12 @@ public class RewardedShop : MonoBehaviour
     {
         CoinManager coins = coinManager != null ? coinManager : CoinManager.instance;
         if (rewardedGoldPending || coins == null || AdManager.instance == null
-            || !AdManager.instance.CanStartRewarded(true)) { RefreshRewardedGold(); return; }
+            || !AdManager.instance.CanStartRewarded()) { RefreshRewardedGold(); return; }
         rewardedGoldPending = true;
         RefreshRewardedGold();
         AdManager.instance.StartRewarded(ProgressSaveService.CurrentLevelIndex.ToString(), "shop_coins_100",
             () => { if (coins != null) coins.AddCoinsOnBuy(RewardedGoldAmount); FinishGoldAd(); },
-            FinishGoldAd, true);
+            FinishGoldAd);
     }
 
     private void FinishGoldAd()

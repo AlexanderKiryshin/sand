@@ -227,17 +227,17 @@ public class GameUI : MonoBehaviour
         if (addSlotButton == null || conveyorBelt == null) return;
         bool canGrow = conveyorBelt.CanAddRewardedSlot;
         addSlotLabel.text = CampaignText.Get(!canGrow ? "slots_max" : slotAdPending ? "ad_wait" : "slot_ad");
-        addSlotButton.interactable = canGrow && !slotAdPending && AdManager.instance != null && AdManager.instance.CanStartRewarded(true);
+        addSlotButton.interactable = canGrow && !slotAdPending && AdManager.instance != null && AdManager.instance.CanStartRewarded();
     }
 
     private void RequestExtraSlot()
     {
-        if (slotAdPending || conveyorBelt == null || AdManager.instance == null || !AdManager.instance.CanStartRewarded(true)) return;
+        if (slotAdPending || conveyorBelt == null || AdManager.instance == null || !AdManager.instance.CanStartRewarded()) return;
         int request = conveyorBelt.BeginSlotReward(out int generation);
         if (request == 0) return;
         slotAdPending = true; RefreshSlotButton();
         AdManager.instance.StartRewarded(gameManager.CurrentLevelIndex.ToString(), "conveyor_slot",
-            () => FinishSlotAd(true), () => FinishSlotAd(false), true);
+            () => FinishSlotAd(true), () => FinishSlotAd(false));
         void FinishSlotAd(bool watched)
         {
             if (this == null || conveyorBelt == null) return;

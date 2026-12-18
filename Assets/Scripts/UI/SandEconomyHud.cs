@@ -186,7 +186,7 @@ public class SandEconomyHud : MonoBehaviour
         RefreshSkipButtons();
         if (SandPlatform.IsGameDistribution)
         {
-            bool ready = AdManager.instance != null && AdManager.instance.CanStartRewarded(true);
+            bool ready = AdManager.instance != null && AdManager.instance.CanStartRewarded();
             if (buyPopupCard != null && buyPopup.activeSelf)
                 buyPopupCard.Find("AdBtn").GetComponent<Button>().interactable = ready;
             if (completePanel != null && completePanel.activeSelf)
@@ -461,8 +461,8 @@ public class SandEconomyHud : MonoBehaviour
     {
         if (AdManager.instance == null)
         {
-            BoosterService.instance.GrantCharges(pendingBuyType, BoosterCatalog.AdGrantCharges);
-            CloseBuyPopup();
+            if (LocalizationManager.Instance != null && buyPopupTitle != null)
+                buyPopupTitle.text = LocalizationManager.Instance.GetText("ads_not_available");
             return;
         }
 
@@ -565,12 +565,11 @@ public class SandEconomyHud : MonoBehaviour
                     CoinManager.instance?.AddCoinsOnDoubleReward();
                     FinishCompleteAndNext();
                 },
-                () => { });
+                ShowAdUnavailable);
         }
         else
         {
-            CoinManager.instance?.AddCoinsOnDoubleReward();
-            FinishCompleteAndNext();
+            ShowAdUnavailable();
         }
     }
 
@@ -1374,7 +1373,7 @@ public class SandEconomyHud : MonoBehaviour
             RefreshLocalized();
             RefreshSkipButtons();
             ShowAdUnavailable();
-        }, requireAdView: true);
+        });
     }
 
     private void ShowAdUnavailable()
